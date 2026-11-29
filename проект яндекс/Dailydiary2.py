@@ -1023,7 +1023,7 @@ class DailyWork(QMainWindow):
         except:
             QMessageBox.warning(self, 'Ошибка', 'Не получилось записать файл')
 
-    # Работа с изображениями
+    # фото
     def show_image(self, pixmap):
         """Показывает изображение с сохранением пропорций."""
         scaled_pixmap = pixmap.scaled(
@@ -1034,14 +1034,12 @@ class DailyWork(QMainWindow):
         self.label_foto.setPixmap(scaled_pixmap)
 
     def load_saved_image(self):
-        """Загружает ранее выбранное изображение при запуске программы."""
         saved_image_path = None
 
         try:
             if IMAGE_PATH_FILE.exists():
                 saved_image_path = Path(IMAGE_PATH_FILE.read_text(encoding='utf-8').strip())
             else:
-                # Поддержка старого файла foto.txt из предыдущей версии программы.
                 legacy_path_file = Path('foto.txt')
                 if legacy_path_file.exists():
                     old_image_path = Path(legacy_path_file.read_text(encoding='utf-8').strip())
@@ -1095,7 +1093,7 @@ class DailyWork(QMainWindow):
         except (OSError, shutil.Error) as error:
             QMessageBox.warning(self, 'Ошибка', 'Не получилось сохранить фото: ' + str(error))
 
-    # ---------- справка ----------
+    # справка
     def pokazat_pomosh(self):
         text = 'Как пользоваться:\n\n'
         text = text + '1. Напиши задачу и нажми + или Enter\n'
@@ -1117,7 +1115,7 @@ class DailyWork(QMainWindow):
     def o_programme(self):
         QMessageBox.about(self, 'О программе', 'Daily diary\nЕжедневник на PyQt6\nПроект для Яндекса, 2 курс')
 
-    # ---------- клавиатура ----------
+    # клавиатура 
     def keyPressEvent(self, event):
         key = event.key()
         modifiers = event.modifiers()
@@ -1148,13 +1146,13 @@ class DailyWork(QMainWindow):
         else:
             super().keyPressEvent(event)
 
-    # ---------- мышка ----------
+    # мышка 
     def mouseMoveEvent(self, event):
         x = int(event.position().x())
         y = int(event.position().y())
         self.statusbar.showMessage('Курсор: x=' + str(x) + ' y=' + str(y))
 
-    # ---------- закрытие ----------
+    # закрытие
     def closeEvent(self, event):
         answer = QMessageBox.question(self, 'Выход', 'Сохранить задачи перед выходом?',
                                      QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No |
@@ -1176,6 +1174,3 @@ if __name__ == '__main__':
     ex.show()
     sys.exit(app.exec())
 
-# сборка в exe (урок 8):
-# pip install pyinstaller
-# pyinstaller --onefile --noconsole Dailydiary.py
